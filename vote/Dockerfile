@@ -1,5 +1,5 @@
 # Build stage
-FROM maven:3.10.0-eclipse-temurin-25 AS builder
+FROM maven:3.10.2-eclipse-temurin-25 AS builder
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn clean package -DskipTests
 # Dev stage: full Maven + JDK so `okteto up` can run `mvn spring-boot:run`.
 # Dependencies are baked into the image (no cache mount) so startup is fast
 # even without a persistent volume.
-FROM maven:3.10.0-eclipse-temurin-25 AS dev
+FROM maven:3.10.2-eclipse-temurin-25 AS dev
 
 WORKDIR /app
 
