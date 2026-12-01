@@ -1,4 +1,4 @@
-FROM golang:1.27.2-bookworm AS deps
+FROM golang:1.27.4-bookworm AS deps
 
 WORKDIR /app
 

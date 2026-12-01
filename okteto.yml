@@ -14,7 +14,7 @@ build:
     dockerfile: Dockerfile
 
 deploy:
-  image: okteto/pipeline-runner:1.49.1
+  image: okteto/pipeline-runner:1.50.3
   commands:
     - helm upgrade --install infrastructure infrastructure/
     - helm upgrade --install vote vote/chart --set image=${OKTETO_BUILD_VOTE_IMAGE}
@@ -23,14 +23,14 @@ deploy:
 
 test:
   unit:
-    image: node:24.21.0-slim
+    image: node:24.23.0-slim
     caches:
       - /root/.npm
     commands:
       - cd result && npm install && npm test
 
   e2e:
-    image: node:24.21.0-slim
+    image: node:24.23.0-slim
     caches:
       - /root/.npm
     commands:
