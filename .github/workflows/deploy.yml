@@ -26,6 +26,7 @@ jobs:
         with:
           name: staging-pr-${{ github.event.number }}
           scope: global
+          timeout: 15m
 
       - name: Run end-to-end tests
         uses: okteto/test@latest
