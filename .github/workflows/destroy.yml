@@ -4,10 +4,19 @@ on:
   pull_request:
     types:
       - closed
+      - unlabeled
 
 jobs:
   closed:
     name: Destroy Preview
+    # Only for pull requests with the "preview" label: when they close, or when
+    # the label is removed from an open one.
+    if: >-
+      (github.event.action == 'closed' &&
+      contains(github.event.pull_request.labels.*.name, 'preview')) ||
+      (github.event.action == 'unlabeled' &&
+      github.event.label.name == 'preview' &&
+      github.event.pull_request.state == 'open')
     runs-on: ubuntu-latest
     steps:
     - name: Context
