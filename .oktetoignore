@@ -1,5 +1,5 @@
 # Only sync the files each remote command needs.
-# Syntax: https://www.okteto.com/docs/core/remote-execution/#ignoring-files
+# Syntax: https://www.okteto.com/docs/reference/remote-execution/#ignoring-files
 
 [deploy]
 *
